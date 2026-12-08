@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reportar Problema</title>
+  <link rel="stylesheet" href="{% static 'paginaprincipal/Estilos.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>REPORTAR PROBLEMA</h1>
+        <nav>
+            <a href="inicio">Inicio</a>
+            <a href="formulario">Reportar Problema</a>
+            <a href="#">Ver Mapa</a>
+            <a href="#">Mis reportes</a>
+        </nav>
+    </header>
+
+    <form action="{% url 'formulario' %}" method="POST">
+        {% csrf_token %}
+
+        <label>Título o tipo de problema en la colonia:</label><br>
+        <input type="text" name="titulo" placeholder="Ej. Bache, fuga de agua, basura acumulada..." required><br><br>
+
+        <label>Categoría del problema:</label><br>
+        <input type="radio" name="categoria" value="Baches y vialidad" required> Baches y vialidad<br>
+        <input type="radio" name="categoria" value="Alumbrado público"> Alumbrado público<br>
+        <input type="radio" name="categoria" value="Basura y limpieza"> Basura y limpieza<br>
+        <input type="radio" name="categoria" value="Fugas de agua"> Fugas de agua<br>
+        <input type="radio" name="categoria" value="Perros callejeros"> Perros callejeros<br><br>
+
+        <label>Fotografía del problema:</label><br>
+        <input type="file" name="fotografia" accept="image/*" required><br><br>
+
+        <label>Ubicación GPS o dirección exacta:</label><br>
+        <input type="text" id="ubicacion" name="ubicacion_gps" placeholder="Ej. 20.9144, -100.7452 o Calle y Colonia..." required>
+        <button type="button" onclick="obtenerUbicacion()">Obtener mi ubicación GPS</button><br><br>
+
+        <label>Descripción detallada del problema:</label><br>
+        <textarea name="descripcion" rows="4" cols="40" placeholder="Describe qué ocurre, referencias del lugar y qué tan urgente es..." required></textarea><br><br>
+
+        <label>Fecha en que se detectó el problema:</label><br>
+        <input type="date" name="fecha_reporte" required><br><br>
+
+        <input type="submit" value="Subir reporte">
+    </form>
+
+    <script>
+        function obtenerUbicacion() {
+            const campoUbicacion = document.getElementById("ubicacion");
+            if (navigator.geolocation) {
+                campoUbicacion.value = "Obteniendo coordenadas...";
+                navigator.geolocation.getCurrentPosition(
+                    function(posicion) {
+                        const lat = posicion.coords.latitude;
+                        const lon = posicion.coords.longitude;
+                        campoUbicacion.value = lat + ", " + lon;
+                    },
+                    function() {
+                        campoUbicacion.value = "";
+                        alert("No se pudo obtener el GPS automáticamente. Escribe la dirección o coordenadas manualmente.");
+                    }
+                );
+            } else {
+                alert("Tu navegador no soporta geolocalización.");
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,162 +1,344 @@
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    padding: 20px;
-    font-family: 'Poppins', sans-serif;
-    background-color: #2e2e2e;
-    color: #333;
-    line-height: 1.6;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e8f7f1 0%, #fceef5 50%, #e6f2ff 100%);
+    color: #3b4252;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
 }
 
-/* ===== TITULO DE BIENVENIDA ===== */
-.Bienvenida {
-    font-family: 'Poppins', sans-serif;
-    color: #4caf50;
+/* Encabezado principal */
+header {
+    width: 100%;
+    max-width: 960px;
     text-align: center;
-    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 26px;
+}
+
+header h1 {
+    color: #4eb88b;
+    font-size: 44px;
     font-weight: 800;
-    margin: 30px 0 10px;
-    letter-spacing: 1px;
-    text-shadow: 2px 3px 8px rgba(76, 175, 80, 0.15);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(126, 217, 179, 0.25);
 }
 
-/* ===== NOMBRE DEL MUNICIPIO ===== */
-.Municipio {
-    color: #ff6f91;
-    text-align: center;
-    font-size: clamp(24px, 4vw, 36px);
-    font-weight: 800;
-    font-family: 'Poppins', sans-serif;
-    margin: 10px 0;
-}
-
-/* ===== TITULO DE REPORTES ===== */
-.Reporta {
-    color: #438bd1;
-    text-align: center;
-    font-size: clamp(22px, 3vw, 30px);
+header h2 {
+    color: #f08cae;
+    font-size: 26px;
     font-weight: 700;
-    font-family: 'Poppins', sans-serif;
-    margin: 20px 0;
+    margin-bottom: 10px;
 }
 
-/* ===== BARRA DE NAVEGACION ===== */
+header p {
+    color: #6aa9e9;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 26px;
+}
+
+/* Barra pastel de navegación */
 nav {
-    background: linear-gradient(135deg, #7ed957, #55bd48);
-    padding: 18px;
-    font-size: 18px;
-    color: #fff;
-    text-align: center;
-    border-radius: 18px;
-    margin: 20px auto;
-    max-width: 1100px;
-    box-shadow: 0 6px 18px rgba(64, 150, 55, 0.2);
-}
-
-/* ===== ENLACES DEL MENU ===== */
-nav a {
-    background: #fff;
-    color: #2c3185;
-    text-decoration: none;
-    padding: 10px 20px;
-    margin: 5px;
-    border-radius: 30px;
-    font-weight: 700;
-    font-family: 'Poppins', sans-serif;
-    display: inline-block;
-    transition: all 0.3s ease;
-    border: 2px solid transparent;
-}
-
-/* Efecto al pasar el cursor */
-nav a:hover {
-    background: #2f8f36;
-    color: #fff;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
-}
-
-/* Accesibilidad con teclado */
-nav a:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 4px;
-}
-
-/* ===== SECCIONES DE CONTENIDO ===== */
-section {
-    background: #fff;
-    color: #444;
-    border-radius: 20px;
-    text-align: justify;
-    padding: 25px;
-    margin: 25px auto;
-    max-width: 1000px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-    border-left: 6px solid #7ed957;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* Efecto suave en las secciones */
-section:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 9px 25px rgba(0, 0, 0, 0.12);
-}
-
-/* ===== IMAGENES RESPONSIVAS ===== */
-img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 12px;
-}
-
-/* ===== ADAPTACION A CELULARES ===== */
-@media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
-
-    nav {
-        padding: 12px;
-        border-radius: 15px;
-    }
-
-    nav a {
-        display: block;
-        margin: 8px 0;
-        padding: 12px;
-    }
-
-    section {
-        padding: 18px;
-        margin: 18px 5px;
-        border-radius: 15px;
-    }
-}
-
-/* ===== RESPETAR PREFERENCIAS DE ANIMACION ===== */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-    }
-}
-.contenedor-imagenes {
+    background: linear-gradient(90deg, #b8ecd7 0%, #f9cde0 50%, #bde0fe 100%);
+    padding: 16px 24px;
+    border-radius: 22px;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 25px;
-    margin: 30px auto;
+    flex-wrap: wrap;
+    gap: 16px;
+    box-shadow: 0 8px 22px rgba(180, 195, 215, 0.35);
+    border: 2px solid #ffffff;
 }
-.icono-titulo {
-    width: 250px;          /* tamaño */
-    height: 250px;
-    object-fit: cover;    /* Para que la imagen no se deforme */
-    border-radius: 12px;   /* para redondear las esquinas */
-    box-shadow: 0 4px 8px rgba(o,o,o,o.1);
+
+nav a {
+    background-color: #ffffff;
+    color: #4a5568;
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover {
+    background-color: #f497b6;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Tarjeta central para las imágenes */
+main, section, .contenedor-imagenes, div {
+    width: 100%;
+    max-width: 960px;
+    background-color: rgba(255, 255, 255, 0.88);
+    border-radius: 24px;
+    padding: 34px 26px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    border: 2px solid #f7d6e6;
+    box-shadow: 0 10px 28px rgba(189, 224, 254, 0.45);
+}
+
+main img, section img, .contenedor-imagenes img, div img {
+    max-width: 240px;
+    height: auto;
+    border-radius: 18px;
+    object-fit: cover;
+    border: 3px solid #d8f3dc;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease;
+}
+
+main img:hover, section img:hover, .contenedor-imagenes img:hover, div img:hover {
+    transform: scale(1.04);
+}
+/* Estilos exclusivos para formulario.html */
+body.pagina-formulario {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e8f7f1 0%, #fceef5 50%, #e6f2ff 100%);
+    color: #3b4252;
+    min-height: 100vh;
+    padding: 0 20px 40px 20px;
+}
+
+body.pagina-formulario header {
+    max-width: 960px;
+    margin: 24px auto 28px auto;
+    background: linear-gradient(90deg, #b8ecd7 0%, #f9cde0 50%, #bde0fe 100%);
+    padding: 20px 24px;
+    border-radius: 22px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 8px 22px rgba(180, 195, 215, 0.35);
+    text-align: center;
+}
+
+body.pagina-formulario header h1 {
+    color: #4eb88b;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+body.pagina-formulario header nav {
+    background: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+body.pagina-formulario header nav a {
+    background-color: #ffffff;
+    color: #4a5568;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+body.pagina-formulario header nav a:hover {
+    background-color: #f497b6;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+body.pagina-formulario form {
+    max-width: 640px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 24px;
+    border: 2px solid #f7d6e6;
+    box-shadow: 0 10px 28px rgba(189, 224, 254, 0.45);
+}
+
+body.pagina-formulario form label {
+    display: inline-block;
+    color: #3b4252;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+body.pagina-formulario form input[type="text"],
+body.pagina-formulario form input[type="date"],
+body.pagina-formulario form input[type="file"],
+body.pagina-formulario form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid #d8f3dc;
+    background-color: #f9fcff;
+    color: #2d3748;
+    font-size: 14px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.pagina-formulario form input[type="text"]:focus,
+body.pagina-formulario form input[type="date"]:focus,
+body.pagina-formulario form textarea:focus {
+    outline: none;
+    border-color: #90caf9;
+    box-shadow: 0 0 0 3px rgba(144, 202, 249, 0.25);
+}
+
+body.pagina-formulario form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+body.pagina-formulario form input[type="radio"] {
+    accent-color: #f497b6;
+    margin-right: 8px;
+    transform: scale(1.15);
+    cursor: pointer;
+}
+
+body.pagina-formulario form button[type="button"] {
+    margin-top: 8px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 999px;
+    background-color: #8ecae6;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+body.pagina-formulario form button[type="button"]:hover {
+    background-color: #74b9e0;
+    transform: translateY(-1px);
+}
+
+body.pagina-formulario form input[type="submit"] {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #74c69d 0%, #f497b6 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(244, 151, 182, 0.35);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+body.pagina-formulario form input[type="submit"]:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+form {
+    max-width: 640px;
+    margin: 24px auto 40px auto;
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 24px;
+    border: 2px solid #f7d6e6;
+    box-shadow: 0 10px 28px rgba(189, 224, 254, 0.45);
+}
+
+form label {
+    display: inline-block;
+    color: #3b4252;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+form input[type="text"],
+form input[type="date"],
+form input[type="file"],
+form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid #d8f3dc;
+    background-color: #f9fcff;
+    color: #2d3748;
+    font-size: 14px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="date"]:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #90caf9;
+    box-shadow: 0 0 0 3px rgba(144, 202, 249, 0.25);
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+form input[type="radio"] {
+    accent-color: #f497b6;
+    margin-right: 8px;
+    transform: scale(1.15);
+    cursor: pointer;
+}
+
+form button[type="button"] {
+    margin-top: 8px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 999px;
+    background-color: #8ecae6;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+form button[type="button"]:hover {
+    background-color: #74b9e0;
+    transform: translateY(-1px);
+}
+
+form input[type="submit"] {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #74c69d 0%, #f497b6 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(244, 151, 182, 0.35);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+form input[type="submit"]:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
 }
