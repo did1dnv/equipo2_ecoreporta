@@ -15,7 +15,6 @@ body {
     padding: 40px 20px;
 }
 
-/* Encabezado principal */
 header {
     width: 100%;
     max-width: 960px;
@@ -46,7 +45,6 @@ header p {
     margin-bottom: 26px;
 }
 
-/* Barra pastel de navegación */
 nav {
     background: linear-gradient(90deg, #b8ecd7 0%, #f9cde0 50%, #bde0fe 100%);
     padding: 16px 24px;
@@ -78,7 +76,6 @@ nav a:hover {
     transform: translateY(-2px);
 }
 
-/* Tarjeta central para las imágenes */
 main, section, .contenedor-imagenes, div {
     width: 100%;
     max-width: 960px;
@@ -108,7 +105,6 @@ main img, section img, .contenedor-imagenes img, div img {
 main img:hover, section img:hover, .contenedor-imagenes img:hover, div img:hover {
     transform: scale(1.04);
 }
-/* Estilos exclusivos para formulario.html */
 body.pagina-formulario {
     font-family: 'Segoe UI', Arial, sans-serif;
     background: linear-gradient(135deg, #e8f7f1 0%, #fceef5 50%, #e6f2ff 100%);
@@ -254,7 +250,8 @@ body.pagina-formulario form input[type="submit"]:hover {
     opacity: 0.95;
 }
 form {
-    max-width: 640px;
+    width: 100%;
+    max-width: 940px;
     margin: 24px auto 40px auto;
     background-color: #ffffff;
     padding: 32px;
