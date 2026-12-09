@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Reportes</title>
+    <link rel="stylesheet" href="{% static 'paginaprincipal/Estilos.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>MAPA DE REPORTES</h1>
+        <nav>
+            <a href="inicio">Inicio</a>
+            <a href="formulario">Reportar Problema</a>
+            <a href="mapa">Ver Mapa</a>
+            <a href="reportes">Mis reportes</a>
+        </nav>
+    </header>
+
+    <section id="seccion-mapa">
+        <iframe
+            id="mapa-google"
+            src="https://maps.google.com/maps?q=San+Felipe,+Guanajuato&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="420"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+        <div id="lista-pines">
+            <h2>Reportes en el mapa (pines)</h2>
+            <p>Selecciona un pin para centrar el mapa o ver el resumen del reporte:</p>
+            <ul>
+                {% for r in reportes %}
+                <li>
+                    <button type="button" onclick="seleccionarReporte('{{ r.titulo|escapejs }}', '{{ r.categoria|escapejs }}', '{{ r.ubicacion_gps|escapejs }}', '{{ r.fecha_reporte|escapejs }}', '{{ r.descripcion|escapejs }}', '{% if r.fotografia %}{{ r.fotografia.url }}{% endif %}')">
+                        📍 {{ r.titulo }} ({{ r.categoria }})
+                    </button>
+                </li>
+                {% empty %}
+                <li>
+                    <button type="button" onclick="seleccionarReporte('Bache en calle principal', 'Baches y vialidad', 'Calle Hidalgo, Zona Centro, San Felipe, Gto.', '2026-12-08', 'Bache grande que afecta el paso vehicular.', '')">
+                        📍 Bache en calle principal (Baches y vialidad)
+                    </button>
+                </li>
+                <li>
+                    <button type="button" onclick="seleccionarReporte('Fuga de agua en esquina', 'Fugas de agua', 'Colonia Los Ángeles, San Felipe, Gto.', '2026-12-08', 'Fuga constante de agua en la banqueta.', '')">
+                        📍 Fuga de agua en esquina (Fugas de agua)
+                    </button>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div id="resumen-reporte">
+            <h2>Resumen del reporte</h2>
+            <p id="resumen-titulo">Haz clic en un reporte de arriba para ver su resumen.</p>
+            <p id="resumen-categoria"></p>
+            <p id="resumen-ubicacion"></p>
+            <p id="resumen-fecha"></p>
+            <p id="resumen-descripcion"></p>
+            <img id="resumen-foto" src="" alt="Fotografía del reporte" width="220" hidden>
+        </div>
+    </section>
+
+    <script>
+        function seleccionarReporte(titulo, categoria, ubicacion, fecha, descripcion, foto) {
+            const mapa = document.getElementById("mapa-google");
+            const consulta = ubicacion ? ubicacion : titulo + ", San Felipe, Guanajuato";
+            mapa.src = "https://maps.google.com/maps?q=" + encodeURIComponent(consulta) + "&t=&z=15&ie=UTF8&iwloc=&output=embed";
+
+            document.getElementById("resumen-titulo").innerHTML = "<strong>Título:</strong> " + titulo;
+            document.getElementById("resumen-categoria").innerHTML = "<strong>Categoría:</strong> " + categoria;
+            document.getElementById("resumen-ubicacion").innerHTML = "<strong>Ubicación:</strong> " + ubicacion;
+            document.getElementById("resumen-fecha").innerHTML = "<strong>Fecha:</strong> " + fecha;
+            document.getElementById("resumen-descripcion").innerHTML = "<strong>Descripción:</strong> " + descripcion;
+
+            const img = document.getElementById("resumen-foto");
+            if (foto) {
+                img.src = foto;
+                img.hidden = false;
+            } else {
+                img.hidden = true;
+            }
+        }
+    </script>
+
+</body>
+</html>

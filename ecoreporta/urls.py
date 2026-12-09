@@ -22,7 +22,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.inicio),
     path('inicio', views.inicio),
-    path('formulario', views.formulario, name='formulario')
+    path('formulario', views.formulario, name='formulario'),
+    path('mapa', views.mapa, name='mapa'),
+    path('reportes', views.reportes, name='reportes'),
 
 
 
