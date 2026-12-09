@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Reportes</title>
+    <link rel="stylesheet" href="{% static 'paginaprincipal/Estilos.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>MIS REPORTES</h1>
+        <nav>
+            <a href="inicio">Inicio</a>
+            <a href="formulario">Reportar Problema</a>
+            <a href="mapa">Ver Mapa</a>
+            <a href="reportes">Mis reportes</a>
+        </nav>
+    </header>
+
+    <section class="contenedor-mis-reportes">
+        {% for r in reportes %}
+        <article class="tarjeta-reporte">
+            <div class="encabezado-reporte">
+                <h2>{{ r.titulo }}</h2>
+                {% if r.estado == "Resuelto" %}
+                    <span class="estado-badge estado-resuelto">{{ r.estado }}</span>
+                {% elif r.estado == "En proceso" %}
+                    <span class="estado-badge estado-proceso">{{ r.estado }}</span>
+                {% else %}
+                    <span class="estado-badge estado-pendiente">{{ r.estado }}</span>
+                {% endif %}
+            </div>
+
+            <p><strong>Categoría:</strong> {{ r.categoria }}</p>
+            <p><strong>Ubicación GPS:</strong> {{ r.ubicacion_gps }}</p>
+            <p><strong>Fecha:</strong> {{ r.fecha_reporte }}</p>
+            <p><strong>Descripción:</strong> {{ r.descripcion }}</p>
+
+            {% if r.fotografia %}
+                <img src="{{ r.fotografia.url }}" alt="Fotografía de {{ r.titulo }}" class="foto-reporte">
+            {% endif %}
+
+            <form action="{% url 'reportes' %}" method="POST" class="form-estado">
+                {% csrf_token %}
+                <input type="hidden" name="reporte_id" value="{{ r.id }}">
+                <label for="estado-{{ r.id }}">Cambiar estado:</label>
+                <select id="estado-{{ r.id }}" name="estado">
+                    <option value="Pendiente" {% if r.estado == "Pendiente" %}selected{% endif %}>Pendiente</option>
+                    <option value="En proceso" {% if r.estado == "En proceso" %}selected{% endif %}>En proceso</option>
+                    <option value="Resuelto" {% if r.estado == "Resuelto" %}selected{% endif %}>Resuelto</option>
+                </select>
+                <button type="submit">Actualizar estado</button>
+            </form>
+        </article>
+        {% empty %}
+        <div class="sin-reportes">
+            <p>Aún no hay reportes registrados.</p>
+            <a href="formulario" class="btn-nuevo-reporte">Crear primer reporte</a>
+        </div>
+        {% endfor %}
+    </section>
+
+</body>
+</html>
