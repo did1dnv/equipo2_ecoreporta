@@ -24,12 +24,5 @@ urlpatterns = [
     path('inicio', views.inicio),
     path('formulario', views.formulario, name='formulario'),
     path('mapa', views.mapa, name='mapa'),
-<<<<<<< HEAD
     path('reportes', views.reportes, name='reportes'),
-=======
-    path('reportes', views.reportes, name='reportes')
->>>>>>> 8b2624ef84388e46843e890c3a723536ceea5772
-
-
-
 ]
